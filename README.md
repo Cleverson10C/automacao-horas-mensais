@@ -1,166 +1,98 @@
-📊 Automação de Horas Mensais
+# 📊 Automação de Horas Mensais
 
-Sistema automatizado para gerar relatórios mensais de horas trabalhadas, com análise visual de desempenho, a partir de uma planilha Excel — sem necessidade de interface gráfica.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-527866?style=for-the-badge)
+![openpyxl](https://img.shields.io/badge/openpyxl-527866?style=for-the-badge)
 
-🚀 Funcionalidades
+## 📋 Sobre o projeto
 
-✅ Leitura automática de planilha Excel (base de dados)
+Script em Python que transforma abas mensais de uma planilha Excel em relatórios gráficos de horas trabalhadas.
 
-✅ Suporte a múltiplos meses (abas da planilha)
+## ✨ Funcionalidades
 
-✅ Geração automática de gráficos por mês
+- Lê várias abas de uma única planilha e gera um gráfico por mês.
+- Ordena os funcionários pelo total de horas e exporta os gráficos em PNG.
+- Aplica cores por faixa de desempenho e exibe uma linha de referência de 240 horas.
+- Pode ser chamado por um agendador de tarefas.
 
-✅ Classificação visual por desempenho:
+## Estrutura da planilha
 
-🔴 Abaixo de 70%
+Cada aba representa um mês e precisa conter estas colunas.
 
-🟡 Entre 70% e 89%
+| Funcionário | Horas | Percentual |
+| --- | ---: | ---: |
+| João Silva | 180 | 75% |
+| Maria Lima | 220 | 92% |
 
-🟢 90% ou mais
+O script aceita formatos como `75`, `75%` e `75,5%` e normaliza os valores para aplicar as faixas.
 
-✅ Ordenação do ranking do maior para o menor número de horas
+| Percentual | Cor |
+| --- | --- |
+| Abaixo de 70% | Vermelho |
+| De 70% até abaixo de 90% | Amarelo |
+| A partir de 90% | Verde |
 
-✅ Exportação automática dos gráficos em PNG
+## 📦 Requisitos
 
-✅ Código pronto para automação (cron, agendador de tarefas, CI/CD)
+- Python 3.8 ou superior, observada a compatibilidade com as dependências instaladas.
+- Windows, Linux ou macOS.
 
-📋 Estrutura da Planilha
+## 🚀 Como executar
 
-Cada aba da planilha representa um mês e deve conter as colunas:
+Na raiz do repositório, crie o ambiente virtual com `python -m venv venv`. Ative com `venv\Scripts\activate` no Windows ou `source venv/bin/activate` no Bash.
 
-Funcionário	Horas	Percentual
-João Silva	180	75%
-Maria Lima	220	92%
+```bash
+python -m pip install -r requirements.txt
+```
 
-✔ O campo Percentual pode estar como 75, 75% ou 75,5%
-✔ O sistema normaliza automaticamente os valores
+Coloque `Horas_mensais_funcionários.xlsx` na raiz e execute o script.
 
-📦 Pré-requisitos
+```bash
+python app.py
+```
 
-Python 3.8 ou superior
+Os arquivos PNG são gravados em `graficos/`. Para alterar os nomes de entrada e saída, ajuste `PLANILHA` e `PASTA_SAIDA` em `app.py`.
 
-Sistema operacional: Windows, Linux ou macOS
+## 🗂️ Estrutura do projeto
 
-🔧 Instalação
-
-1️⃣ Clone o repositório ou baixe os arquivos
-
-2️⃣ Crie o ambiente virtual:
-
-python -m venv venv
-
-
-3️⃣ Ative o ambiente virtual:
-
-# Windows
-venv\Scripts\activate
-
-# Linux / macOS
-source venv/bin/activate
-
-
-4️⃣ Instale as dependências:
-
-pip install -r requirements.txt
-
-📁 Arquivos do Projeto
-automacao_horas_mensais/
-│
-├── app.py                               # Script principal
-├── requirements.txt                    # Dependências do projeto
-├── README.md                            # Documentação
-├── Horas_mensais_funcionários.xlsx     # Base de dados
+```text
+automacao-horas-mensais/
+├── app.py
+├── requirements.txt
+├── README.md
+├── Horas_mensais_funcionários.xlsx
 └── graficos/
     ├── grafico_janeiro.png
-    ├── grafico_fevereiro.png
-    └── ...
+    └── grafico_fevereiro.png
+```
 
-💻 Como Usar
+## 🛠️ Tecnologias
 
-1️⃣ Coloque a planilha Horas_mensais_funcionários.xlsx no diretório do projeto
+- pandas para leitura e transformação dos dados.
+- Matplotlib para geração dos gráficos.
+- openpyxl para leitura de arquivos Excel.
 
-2️⃣ Execute o script:
+## Solução de problemas
 
-python app.py
+- **Planilha ausente.** Confira o nome do arquivo e o diretório de execução.
+- **Erro ao gerar o gráfico.** Confira os nomes das colunas e verifique se existem células vazias onde deveria haver valores.
 
+## 🔮 Próximos passos
 
-3️⃣ O sistema irá:
+- Exportar relatórios em PDF.
+- Consolidar um ranking anual e destacar os três primeiros funcionários.
+- Enviar relatórios por e-mail ou WhatsApp.
+- Ampliar as validações da planilha.
 
-Ler todas as abas da planilha
+## 📄 Licença
 
-Gerar um gráfico por mês
+O projeto é de uso livre para fins educacionais e profissionais.
 
-Salvar os arquivos na pasta graficos/
+## 👨‍💻 Desenvolvedor
 
-📊 Padrão Visual dos Gráficos
+**Cleverson dos Passos**
 
-Gráfico horizontal
-
-Ranking do maior para o menor número de horas
-
-Linha de referência em 240h
-
-Cores automáticas por desempenho:
-
-🟢 ≥ 90%
-
-🟡 70% – 89%
-
-🔴 < 70%
-
-⚙️ Configurações Importantes
-
-Nome da planilha:
-
-PLANILHA = "Horas_mensais_funcionários.xlsx"
-
-
-Pasta de saída dos gráficos:
-
-PASTA_SAIDA = "graficos"
-
-🛠️ Tecnologias Utilizadas
-
-Python 3
-
-Pandas — leitura e manipulação de dados
-
-Matplotlib — geração de gráficos
-
-OpenPyXL — leitura de arquivos Excel
-
-🧪 Solução de Problemas
-Erro: Planilha não encontrada
-
-Verifique o nome do arquivo
-
-Confirme se está no mesmo diretório do script
-
-Erro ao gerar gráfico
-
-Verifique se as colunas estão corretas
-
-Confirme se não há células vazias inválidas
-
-📌 Próximas Evoluções (Roadmap)
-
-📄 Exportação automática em PDF
-
-📊 Ranking anual consolidado
-
-🏆 Destaque para Top 3 funcionários
-
-📬 Envio automático por e-mail ou WhatsApp
-
-🧠 Validação inteligente da planilha
-
-📝 Licença
-
-Este projeto é de uso livre para fins educacionais e profissionais.
-
-👤 Autor
-
-Projeto desenvolvido para automação e análise de horas trabalhadas com foco em clareza visual e produtividade.
-
-Versão: 2.0.0
-Última atualização: Janeiro 2026
+[![GitHub](https://img.shields.io/badge/GitHub-Cleverson10C-24292F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Cleverson10C)
+[![Portfólio](https://img.shields.io/badge/Portf%C3%B3lio-www.cleversondev.com.br-0F766E?style=for-the-badge)](https://www.cleversondev.com.br/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Cleverson%20dos%20Passos-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/cleverson-dos-passos/)
