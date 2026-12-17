@@ -7,7 +7,16 @@
 
 ## 📋 Sobre o projeto
 
-Script em Python que transforma abas mensais de uma planilha Excel em relatórios gráficos de horas trabalhadas.
+A **Automação de Horas Mensais** gera gráficos de horas trabalhadas para comparar os resultados de cada mês a partir de uma planilha Excel.
+
+### Como funciona na prática
+
+1. Organize um mês por aba, com nome do funcionário, horas e percentual. O script padroniza os percentuais e ordena os funcionários pelas horas registradas.
+2. Cada gráfico mostra os valores, as faixas de desempenho por cor e uma linha de referência de 240 horas. Os gráficos são salvos em PNG.
+
+### Como o projeto é construído
+
+O pandas lê e organiza a planilha e o Matplotlib gera as imagens. Todo o fluxo é executado pelo terminal.
 
 ## ✨ Funcionalidades
 
