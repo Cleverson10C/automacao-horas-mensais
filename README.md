@@ -67,13 +67,12 @@ Os arquivos PNG são gravados em `graficos/`. Para alterar os nomes de entrada e
 
 ```text
 automacao-horas-mensais/
-├── app.py
-├── requirements.txt
-├── README.md
-├── Horas_mensais_funcionários.xlsx
-└── graficos/
-    ├── grafico_janeiro.png
-    └── grafico_fevereiro.png
+├── app.py                           # Lê as abas mensais e gera gráficos de horas e desempenho
+├── Horas_mensais_funcionários.xlsx  # Planilha de entrada com funcionários, horas e percentuais por mês
+├── graficos/                        # Pasta de saída dos relatórios em PNG
+│   └── grafico_dezembro.png         # Exemplo versionado de gráfico mensal
+├── requirements.txt                 # Dependências de leitura e visualização dos dados
+└── README.md                        # Documentação do projeto
 ```
 
 ## 🛠️ Tecnologias
